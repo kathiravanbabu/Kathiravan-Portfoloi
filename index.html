@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kathiravan B | Data Scientist & ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0e17;
+  --bg2:#0f1623;
+  --bg3:#151d2e;
+  --card:#111827;
+  --card2:#1a2236;
+  --border:#1e2d45;
+  --border2:#253552;
+  --cyan:#00d4ff;
+  --cyan2:#00a8cc;
+  --green:#00ff88;
+  --green2:#00cc6a;
+  --purple:#7c3aed;
+  --purple2:#a78bfa;
+  --orange:#ff6b35;
+  --text:#e2e8f0;
+  --text2:#94a3b8;
+  --text3:#64748b;
+  --glow:0 0 20px rgba(0,212,255,0.3);
+  --glow2:0 0 40px rgba(0,212,255,0.15);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--cyan2);border-radius:3px;}
+
+/* CANVAS PARTICLES */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.5;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 5%;height:68px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(10,14,23,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:all 0.3s;
+}
+nav.scrolled{background:rgba(10,14,23,0.97);border-color:var(--cyan2);}
+.nav-brand{
+  font-family:'Fira Code',monospace;font-weight:500;font-size:1rem;
+  color:var(--cyan);letter-spacing:0.05em;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.nav-brand span{color:var(--text3);}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{
+  font-size:0.82rem;font-weight:500;color:var(--text2);
+  text-decoration:none;letter-spacing:0.05em;
+  font-family:'Fira Code',monospace;
+  transition:color 0.2s;position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--cyan);transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--cyan);}
+.nav-links a:hover::after{width:100%;}
+.nav-links .nav-num{color:var(--cyan);margin-right:0.2rem;}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:0 5%;position:relative;z-index:1;
+}
+.hero-inner{max-width:900px;}
+.hero-greeting{
+  font-family:'Fira Code',monospace;font-size:1rem;
+  color:var(--cyan);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.5rem;
+  opacity:0;animation:fadeUp 0.6s 0.2s forwards;
+}
+.hero-greeting::before{content:'> ';color:var(--green);}
+.hero h1{
+  font-size:clamp(3rem,7vw,6rem);font-weight:900;
+  line-height:1;letter-spacing:-0.04em;
+  margin-bottom:0.5rem;
+  opacity:0;animation:fadeUp 0.6s 0.4s forwards;
+}
+.hero h1 .first{color:var(--text);}
+.hero h1 .last{
+  background:linear-gradient(135deg,var(--cyan),var(--purple2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-role{
+  font-size:clamp(1rem,2.5vw,1.4rem);font-weight:400;
+  color:var(--text2);margin-bottom:1.5rem;
+  font-family:'Fira Code',monospace;
+  opacity:0;animation:fadeUp 0.6s 0.6s forwards;
+}
+.hero-role .typed-cursor{color:var(--cyan);animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero-desc{
+  font-size:1rem;color:var(--text2);max-width:560px;
+  line-height:1.75;margin-bottom:2.5rem;font-weight:300;
+  opacity:0;animation:fadeUp 0.6s 0.8s forwards;
+}
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.6s 1s forwards;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.8rem 1.8rem;border-radius:6px;
+  font-size:0.88rem;font-weight:500;
+  font-family:'Fira Code',monospace;
+  text-decoration:none;letter-spacing:0.04em;
+  transition:all 0.25s;cursor:pointer;border:none;
+}
+.btn-cyan{
+  background:transparent;color:var(--cyan);
+  border:1.5px solid var(--cyan);
+}
+.btn-cyan:hover{background:rgba(0,212,255,0.1);box-shadow:var(--glow);transform:translateY(-2px);}
+.btn-ghost{
+  background:transparent;color:var(--text2);
+  border:1.5px solid var(--border2);
+}
+.btn-ghost:hover{border-color:var(--text2);color:var(--text);transform:translateY(-2px);}
+.hero-socials{
+  display:flex;gap:1rem;margin-top:3rem;
+  opacity:0;animation:fadeUp 0.6s 1.2s forwards;
+}
+.social-link{
+  width:40px;height:40px;border-radius:8px;
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text3);font-size:1rem;text-decoration:none;
+  transition:all 0.2s;
+}
+.social-link:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:var(--glow);transform:translateY(-2px);}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:5%;
+  display:flex;align-items:center;gap:0.75rem;
+  font-size:0.75rem;color:var(--text3);font-family:'Fira Code',monospace;
+  opacity:0;animation:fadeUp 0.6s 1.4s forwards;
+}
+.scroll-line{width:60px;height:1px;background:var(--border2);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION BASE */
+section{padding:6rem 5%;position:relative;z-index:1;}
+.sec-header{margin-bottom:3.5rem;}
+.sec-label{
+  font-family:'Fira Code',monospace;font-size:0.82rem;
+  color:var(--cyan);letter-spacing:0.1em;margin-bottom:0.5rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.sec-label::before{content:'//';color:var(--text3);}
+.sec-title{
+  font-size:2.2rem;font-weight:800;letter-spacing:-0.03em;color:var(--text);
+}
+.sec-title span{
+  background:linear-gradient(135deg,var(--cyan),var(--purple2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.sec-line{
+  width:60px;height:3px;margin-top:1rem;border-radius:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+}
+.max-wrap{max-width:1100px;margin:0 auto;}
+
+/* ABOUT */
+.about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:start;}
+.about-text p{font-size:0.95rem;color:var(--text2);line-height:1.85;margin-bottom:1rem;font-weight:300;}
+.about-text p strong{color:var(--cyan);font-weight:500;}
+.contact-info{margin-top:2rem;display:flex;flex-direction:column;gap:0.6rem;}
+.ci{
+  display:flex;align-items:center;gap:0.8rem;
+  font-size:0.87rem;padding:0.6rem 0.9rem;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:8px;transition:border-color 0.2s;
+}
+.ci:hover{border-color:var(--cyan);}
+.ci-icon{color:var(--cyan);width:16px;text-align:center;flex-shrink:0;}
+.ci-text{color:var(--text2);}
+.ci-text a{color:var(--cyan2);text-decoration:none;}
+.ci-text a:hover{color:var(--cyan);}
+.skills-wrap{display:flex;flex-direction:column;gap:1rem;}
+.skill-group{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:1.2rem 1.4rem;
+  transition:border-color 0.25s;
+}
+.skill-group:hover{border-color:var(--border2);}
+.sg-head{
+  font-size:0.7rem;font-weight:600;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--text3);
+  font-family:'Fira Code',monospace;margin-bottom:0.8rem;
+}
+.sg-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.tag{
+  font-size:0.73rem;font-family:'Fira Code',monospace;
+  background:var(--bg3);border:1px solid var(--border);
+  padding:0.25rem 0.7rem;border-radius:4px;color:var(--text2);
+  transition:all 0.2s;
+}
+.tag:hover{border-color:var(--cyan);color:var(--cyan);}
+.tag.hot{border-color:rgba(0,212,255,0.3);color:var(--cyan);background:rgba(0,212,255,0.05);}
+
+/* PROJECTS */
+.projects{background:var(--bg);}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.pcard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:2rem;
+  transition:all 0.3s;position:relative;overflow:hidden;
+  cursor:default;
+}
+.pcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.4s;
+}
+.pcard:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.4),0 0 30px rgba(0,212,255,0.05);}
+.pcard:hover::before{transform:scaleX(1);}
+.pcard.featured{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,#0d1829 0%,#111827 100%);
+  border-color:rgba(0,212,255,0.2);
+}
+.pcard.featured::before{transform:scaleX(1);background:linear-gradient(90deg,var(--cyan),var(--green),var(--purple));}
+.pcard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;}
+.pcard-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--cyan);
+}
+.pcard-num{
+  font-family:'Fira Code',monospace;font-size:0.72rem;
+  color:var(--text3);
+}
+.pcard-title{
+  font-size:1.05rem;font-weight:700;color:var(--text);
+  margin-bottom:0.7rem;line-height:1.3;letter-spacing:-0.01em;
+}
+.pcard-desc{font-size:0.83rem;color:var(--text2);line-height:1.7;margin-bottom:1.2rem;font-weight:300;}
+.pcard-tags{display:flex;flex-wrap:wrap;gap:0.35rem;}
+.ptag{
+  font-size:0.68rem;font-family:'Fira Code',monospace;
+  background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);
+  padding:0.2rem 0.6rem;border-radius:4px;color:var(--purple2);
+}
+
+/* EDUCATION */
+.education{background:var(--bg2);}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:4rem;}
+.edu-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:2rem;position:relative;overflow:hidden;
+  transition:all 0.3s;
+}
+.edu-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.edu-card::after{
+  content:'';position:absolute;bottom:-30px;right:-30px;
+  width:100px;height:100px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.05) 0%,transparent 70%);
+}
+.edu-badge-row{display:flex;gap:0.5rem;margin-bottom:1.2rem;}
+.edu-type{
+  font-size:0.68rem;font-family:'Fira Code',monospace;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);
+  padding:0.2rem 0.7rem;border-radius:4px;color:var(--cyan);
+}
+.edu-year{
+  font-size:0.68rem;font-family:'Fira Code',monospace;
+  background:var(--bg3);border:1px solid var(--border);
+  padding:0.2rem 0.7rem;border-radius:4px;color:var(--text3);
+}
+.edu-degree{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.3rem;}
+.edu-school{font-size:0.88rem;color:var(--text2);margin-bottom:0.8rem;}
+.edu-gpa{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-size:0.8rem;font-family:'Fira Code',monospace;
+  background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.15);
+  padding:0.3rem 0.8rem;border-radius:20px;color:var(--green2);
+}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.cert-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:1.2rem 1.4rem;
+  display:flex;align-items:flex-start;gap:0.8rem;
+  transition:all 0.25s;
+}
+.cert-card:hover{border-color:rgba(0,212,255,0.25);transform:translateY(-2px);}
+.cert-num{
+  font-family:'Fira Code',monospace;font-size:0.7rem;
+  color:var(--cyan);opacity:0.6;flex-shrink:0;margin-top:2px;
+}
+.cert-name{font-size:0.84rem;font-weight:500;color:var(--text);margin-bottom:0.25rem;line-height:1.3;}
+.cert-by{font-size:0.73rem;color:var(--text3);font-family:'Fira Code',monospace;}
+
+/* CONTACT */
+.contact-section{
+  background:var(--bg);
+  text-align:center;
+  border-top:1px solid var(--border);
+}
+.contact-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.contact-inner{position:relative;z-index:1;}
+.contact-pre{
+  font-family:'Fira Code',monospace;font-size:0.85rem;
+  color:var(--cyan);margin-bottom:1.5rem;
+}
+.contact-section h2{
+  font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;
+  letter-spacing:-0.04em;margin-bottom:1.2rem;
+  color:var(--text);
+}
+.contact-section h2 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--cyan),var(--purple2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.contact-sub{font-size:0.95rem;color:var(--text2);max-width:420px;margin:0 auto 3rem;line-height:1.75;font-weight:300;}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.clink{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  font-size:0.82rem;font-family:'Fira Code',monospace;
+  color:var(--text2);text-decoration:none;
+  border:1px solid var(--border2);
+  padding:0.75rem 1.5rem;border-radius:8px;
+  transition:all 0.25s;background:var(--card);
+}
+.clink:hover{color:var(--cyan);border-color:var(--cyan);box-shadow:var(--glow);transform:translateY(-2px);}
+.clink i{color:var(--cyan);}
+.footer-bar{
+  margin-top:5rem;padding:2rem 0 0;
+  border-top:1px solid var(--border);
+  font-size:0.75rem;color:var(--text3);
+  font-family:'Fira Code',monospace;
+}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 1.5rem;}
+  section{padding:5rem 1.5rem;}
+  .about-grid,.edu-grid,.proj-grid{grid-template-columns:1fr;}
+  .pcard.featured{grid-column:1;}
+  .certs-grid{grid-template-columns:1fr 1fr;}
+  .nav-links a:not(.nav-cta-m){display:none;}
+}
+@media(max-width:550px){.certs-grid{grid-template-columns:1fr;}.hero h1{font-size:2.8rem;}}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-brand"><span>//</span>&nbsp;kathiravan.dev</div>
+  <div class="nav-links">
+    <a href="#about"><span class="nav-num">01.</span>About</a>
+    <a href="#projects"><span class="nav-num">02.</span>Projects</a>
+    <a href="#education"><span class="nav-num">03.</span>Education</a>
+    <a href="#contact" class="nav-cta-m"><span class="nav-num">04.</span>Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-greeting">Hello, World! I'm</div>
+    <h1>
+      <span class="first">Kathiravan </span><span class="last">B.</span>
+    </h1>
+    <div class="hero-role">
+      <span id="typed"></span><span class="typed-cursor">|</span>
+    </div>
+    <p class="hero-desc">
+      I build <strong style="color:var(--cyan)">end-to-end ML systems</strong>, <strong style="color:var(--purple2)">GenAI pipelines</strong>, and <strong style="color:var(--green)">data-driven solutions</strong> — with a focus on healthcare AI, agentic automation, and real-world deployment.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-cyan"><i class="fa-solid fa-code"></i>View My Work</a>
+      <a href="#contact" class="btn btn-ghost"><i class="fa-solid fa-envelope"></i>Get In Touch</a>
+    </div>
+    <div class="hero-socials">
+      <a href="mailto:kathiravanbabu07@gmail.com" class="social-link" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://linkedin.com/in/b-kathiravan" target="_blank" class="social-link" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://github.com/kathiravanbabu" target="_blank" class="social-link" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="tel:+916383200317" class="social-link" title="Phone"><i class="fa-solid fa-phone"></i></a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>scroll to explore</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="max-wrap">
+    <div class="sec-header reveal">
+      <div class="sec-label">about me</div>
+      <h2 class="sec-title">Who I <span>Am</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-text">
+          <p>I'm a <strong>Computer Science graduate</strong> from Saveetha School of Engineering (CGPA 8.1), with a <strong>Post Graduate Programme in Data Science & ML</strong> from IMarticus Learning (2026).</p>
+          <p>My work spans the full ML lifecycle — from data wrangling to model deployment. I have a deep focus on <strong>healthcare AI</strong>, building systems for brain CT scan classification, cardiovascular risk prediction, and medical explainability.</p>
+          <p>I'm hands-on with modern <strong>GenAI and Agentic AI</strong> stacks — RAG pipelines, LangGraph workflows, and autonomous research systems. I stay close to the code and believe the best solutions start with asking the right questions.</p>
+        </div>
+        <div class="contact-info">
+          <div class="ci"><span class="ci-icon"><i class="fa-solid fa-phone"></i></span><span class="ci-text">+91 6383200317</span></div>
+          <div class="ci"><span class="ci-icon"><i class="fa-solid fa-envelope"></i></span><span class="ci-text"><a href="mailto:kathiravanbabu07@gmail.com">kathiravanbabu07@gmail.com</a></span></div>
+          <div class="ci"><span class="ci-icon"><i class="fa-brands fa-linkedin-in"></i></span><span class="ci-text"><a href="https://linkedin.com/in/b-kathiravan" target="_blank">linkedin.com/in/b-kathiravan</a></span></div>
+          <div class="ci"><span class="ci-icon"><i class="fa-brands fa-github"></i></span><span class="ci-text"><a href="https://github.com/kathiravanbabu" target="_blank">github.com/kathiravanbabu</a></span></div>
+          <div class="ci"><span class="ci-icon"><i class="fa-solid fa-location-dot"></i></span><span class="ci-text">Chennai, Tamil Nadu, India</span></div>
+        </div>
+      </div>
+      <div class="skills-wrap reveal">
+        <div class="skill-group">
+          <div class="sg-head">// languages</div>
+          <div class="sg-tags">
+            <span class="tag hot">Python</span><span class="tag hot">SQL</span><span class="tag">Java</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="sg-head">// machine learning & deep learning</div>
+          <div class="sg-tags">
+            <span class="tag hot">Scikit-learn</span><span class="tag hot">XGBoost</span><span class="tag hot">PyTorch</span>
+            <span class="tag">TensorFlow/Keras</span><span class="tag">ResNet50</span>
+            <span class="tag">SHAP</span><span class="tag">Grad-CAM</span><span class="tag">SMOTE</span><span class="tag">OpenCV</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="sg-head">// genai & agentic ai</div>
+          <div class="sg-tags">
+            <span class="tag hot">LangChain</span><span class="tag hot">LangGraph</span>
+            <span class="tag hot">RAG</span><span class="tag">FAISS</span>
+            <span class="tag">Ollama</span><span class="tag">Llama 3 / Groq</span><span class="tag">HuggingFace</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="sg-head">// data & visualization</div>
+          <div class="sg-tags">
+            <span class="tag">Pandas</span><span class="tag">NumPy</span>
+            <span class="tag hot">Power BI</span><span class="tag">DAX</span>
+            <span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Excel</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="sg-head">// statistics</div>
+          <div class="sg-tags">
+            <span class="tag">Hypothesis Testing</span><span class="tag">Probability</span><span class="tag">Descriptive Statistics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="max-wrap">
+    <div class="sec-header reveal">
+      <div class="sec-label">my work</div>
+      <h2 class="sec-title">Featured <span>Projects</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="proj-grid">
+
+      <div class="pcard featured reveal">
+        <div class="pcard-top">
+          <div class="pcard-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="pcard-num">01 — Featured</div>
+        </div>
+        <div class="pcard-title">Brain Clot Detection & Cardiovascular Risk Prediction</div>
+        <div class="pcard-desc">Dual-model clinical AI pipeline: ResNet50 CNN for CT scan-based brain clot detection + XGBoost/Random Forest on patient vitals for cardiovascular risk scoring. Features Grad-CAM visual explainability and SHAP values — deployed on Streamlit for real-time clinical inference.</div>
+        <div class="pcard-tags">
+          <span class="ptag">PyTorch</span><span class="ptag">ResNet50</span><span class="ptag">XGBoost</span>
+          <span class="ptag">Scikit-learn</span><span class="ptag">SHAP</span><span class="ptag">Grad-CAM</span>
+          <span class="ptag">OpenCV</span><span class="ptag">SMOTE</span><span class="ptag">Streamlit</span>
+        </div>
+      </div>
+
+      <div class="pcard reveal">
+        <div class="pcard-top">
+          <div class="pcard-icon"><i class="fa-solid fa-robot"></i></div>
+          <div class="pcard-num">02</div>
+        </div>
+        <div class="pcard-title">AI Tutor: Intelligent Learning Companion</div>
+        <div class="pcard-desc">RAG-powered AI tutor using LangChain, FAISS, and HuggingFace embeddings for document search. Integrated Llama 3 via Groq with Streamlit for fast responses, quiz generation, and structured learning.</div>
+        <div class="pcard-tags">
+          <span class="ptag">LangChain</span><span class="ptag">FAISS</span>
+          <span class="ptag">Llama 3</span><span class="ptag">Groq</span><span class="ptag">HuggingFace</span><span class="ptag">Streamlit</span>
+        </div>
+      </div>
+
+      <div class="pcard reveal">
+        <div class="pcard-top">
+          <div class="pcard-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <div class="pcard-num">03</div>
+        </div>
+        <div class="pcard-title">Agentic AI Research Automation System</div>
+        <div class="pcard-desc">Autonomous LangGraph workflow that retrieves, processes, analyzes, and synthesizes web data into structured reports. Multi-step reasoning with validation — significantly reducing manual research effort.</div>
+        <div class="pcard-tags">
+          <span class="ptag">LangGraph</span><span class="ptag">LangChain</span>
+          <span class="ptag">Python</span><span class="ptag">Ollama</span>
+        </div>
+      </div>
+
+      <div class="pcard reveal">
+        <div class="pcard-top">
+          <div class="pcard-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="pcard-num">04</div>
+        </div>
+        <div class="pcard-title">Hospital Management Dashboard</div>
+        <div class="pcard-desc">Interactive Power BI dashboard monitoring patient admissions, billing, bed availability, and lab/ICU status across departments — with dynamic filtering for real-time operational insights.</div>
+        <div class="pcard-tags">
+          <span class="ptag">Power BI</span><span class="ptag">DAX</span><span class="ptag">Excel</span>
+        </div>
+      </div>
+
+      <div class="pcard reveal">
+        <div class="pcard-top">
+          <div class="pcard-icon"><i class="fa-solid fa-database"></i></div>
+          <div class="pcard-num">05</div>
+        </div>
+        <div class="pcard-title">Logistics Database Management System</div>
+        <div class="pcard-desc">Normalized SSOT relational database with complex SQL for EDA — deriving insights on customer segmentation, payment trends, shipment analytics, and operational efficiency.</div>
+        <div class="pcard-tags">
+          <span class="ptag">SQL</span><span class="ptag">MySQL Workbench</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="max-wrap">
+    <div class="sec-header reveal">
+      <div class="sec-label">background</div>
+      <h2 class="sec-title">Education & <span>Certifications</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-badge-row">
+          <span class="edu-type">B.E. Degree</span>
+          <span class="edu-year">May 2025</span>
+        </div>
+        <div class="edu-degree">Computer Science & Engineering</div>
+        <div class="edu-school">Saveetha School of Engineering</div>
+        <div class="edu-gpa"><i class="fa-solid fa-star" style="font-size:0.7rem;"></i>CGPA: 8.1 / 10</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-badge-row">
+          <span class="edu-type" style="background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.2);color:var(--purple2);">PGP Certificate</span>
+          <span class="edu-year">April 2026</span>
+        </div>
+        <div class="edu-degree">Post Graduate Programme — Data Science & ML</div>
+        <div class="edu-school">IMarticus Learning</div>
+        <div class="edu-gpa" style="background:rgba(124,58,237,0.06);border-color:rgba(124,58,237,0.15);color:var(--purple2);"><i class="fa-solid fa-certificate" style="font-size:0.7rem;"></i>PGP Certified</div>
+      </div>
+    </div>
+
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <span class="cert-num">01</span>
+        <div><div class="cert-name">Data Visualization using Python</div><div class="cert-by">GUVI · Matplotlib, Seaborn, Bokeh</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <span class="cert-num">02</span>
+        <div><div class="cert-name">Microsoft Excel for Data Analysis</div><div class="cert-by">Udemy · Pivot Tables, Advanced Charts</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <span class="cert-num">03</span>
+        <div><div class="cert-name">Machine Learning 101</div><div class="cert-by">GUVI · SVM, Decision Trees, Random Forest</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <span class="cert-num">04</span>
+        <div><div class="cert-name">Python Zero to Hero</div><div class="cert-by">GUVI</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <span class="cert-num">05</span>
+        <div><div class="cert-name">HackerRank Certifications</div><div class="cert-by">SQL · Python · Problem Solving</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <span class="cert-num">06</span>
+        <div><div class="cert-name">Git</div><div class="cert-by">Spoken Tutorial</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact" style="position:relative;">
+  <div class="contact-glow"></div>
+  <div class="max-wrap contact-inner">
+    <div class="contact-pre reveal">// let's connect</div>
+    <h2 class="reveal">Open to <em>Opportunities</em></h2>
+    <p class="contact-sub reveal">Available for data science, ML engineering, and AI roles. Let's build something impactful together.</p>
+    <div class="contact-links reveal">
+      <a class="clink" href="tel:+916383200317"><i class="fa-solid fa-phone"></i>+91 6383200317</a>
+      <a class="clink" href="mailto:kathiravanbabu07@gmail.com"><i class="fa-solid fa-envelope"></i>kathiravanbabu07@gmail.com</a>
+      <a class="clink" href="https://linkedin.com/in/b-kathiravan" target="_blank"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
+      <a class="clink" href="https://github.com/kathiravanbabu" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+    </div>
+    <div class="footer-bar reveal">
+      <p>© 2026 Kathiravan B &nbsp;·&nbsp; Data Science & ML Engineer &nbsp;·&nbsp; Chennai, India</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// PARTICLES
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',()=>{resize();initP();});
+function initP(){
+  particles=[];
+  const n=Math.floor((W*H)/18000);
+  for(let i=0;i<n;i++){
+    particles.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.5+0.3,
+      dx:(Math.random()-0.5)*0.3,dy:(Math.random()-0.5)*0.3,
+      o:Math.random()*0.5+0.1,
+      c:Math.random()>0.7?'0,212,255':Math.random()>0.5?'124,58,237':'148,163,184'
+    });
+  }
+}
+initP();
+function drawP(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x+=p.dx;p.y+=p.dy;
+    if(p.x<0||p.x>W)p.dx*=-1;
+    if(p.y<0||p.y>H)p.dy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.c},${p.o})`;
+    ctx.fill();
+  });
+  // draw connections
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.strokeStyle=`rgba(0,212,255,${0.06*(1-d/120)})`;
+        ctx.lineWidth=0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawP);
+}
+drawP();
+
+// TYPED TEXT
+const roles=['Data Scientist','ML Engineer','GenAI Developer','AI Solutions Builder'];
+let ri=0,ci=0,del=false;
+function typeLoop(){
+  const el=document.getElementById('typed');
+  if(!del){
+    el.textContent=roles[ri].slice(0,ci+1);ci++;
+    if(ci===roles[ri].length){del=true;setTimeout(typeLoop,2000);return;}
+  }else{
+    el.textContent=roles[ri].slice(0,ci-1);ci--;
+    if(ci===0){del=false;ri=(ri+1)%roles.length;}
+  }
+  setTimeout(typeLoop,del?60:100);
+}
+typeLoop();
+
+// NAVBAR SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// SCROLL REVEAL
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.1});
+reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
